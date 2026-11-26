@@ -10,6 +10,11 @@ Wikipedia/Wikidata, so it needs internet access. The dashboard API cuts requeste
 audio clips on demand directly from source recordings in S3; this job does not
 pre-generate MP3 clip files.
 
+BirdNET predictions are read from the run set by `PREDICTIONS_PREFIX` (default
+`tabmon_predictions_2026_10/merged_predictions_light`, relative to the bucket). The
+partners in France upload each run as a complete dataset in a new folder; point the
+variable at it and rerun the job.
+
 The job uses S3 credentials from the `nirds3` section of the rclone config
 (unless the corresponding `S3_*` environment variables are already set). The
 required reference datasets and multilingual species names are included here.

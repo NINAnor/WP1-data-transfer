@@ -40,7 +40,12 @@ COUNTRY_TZ = {
     "Netherlands": "Europe/Amsterdam",
     "France": "Europe/Paris",
 }
-PREDICTIONS_GLOB = "tabmon_predictions/merged_predictions_light/*/*/*.parquet"
+# BirdNET predictions from the partners in France (relative to the bucket). Each run
+# is uploaded as a complete dataset; point this at the run to use.
+PREDICTIONS_PREFIX = os.environ.get(
+    "PREDICTIONS_PREFIX", "tabmon_predictions_2026_10/merged_predictions_light"
+).strip("/")
+PREDICTIONS_GLOB = f"{PREDICTIONS_PREFIX}/*/*/*.parquet"
 EXCLUDED_PROJECTS = ("proj_tabmon_NINA_ES_test",)
 FILE_MINUTES = 5.0
 DATA_START = "2025-01-01"
@@ -652,6 +657,7 @@ def main():
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    log.info("predictions: %s", PREDICTIONS_PREFIX)
     src = args.source.rstrip("/")
     out = args.out.rstrip("/")
     if not out.startswith("s3://"):
